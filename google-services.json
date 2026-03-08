@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1061289090655",
+    "project_id": "login-3a4f4",
+    "storage_bucket": "login-3a4f4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1061289090655:android:b752cbaea558f31a5745ea",
+        "android_client_info": {
+          "package_name": "com.error.halal"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1061289090655-85ulreajr16em96icn2qatig25dd2uj0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBcc3QIIA1TnVqJxI0-R71lzEWNScC-AFg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1061289090655-85ulreajr16em96icn2qatig25dd2uj0.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

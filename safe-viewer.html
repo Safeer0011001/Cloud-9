@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelVault - Safe View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            user-select: none
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #07070d;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden
+        }
+
+        .safe-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            animation: fadeUp .6s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .4
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0)
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-4px)
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(4px)
+            }
+        }
+
+        @keyframes glitch {
+            0% {
+                clip-path: inset(40% 0 61% 0)
+            }
+
+            20% {
+                clip-path: inset(92% 0 1% 0)
+            }
+
+            40% {
+                clip-path: inset(43% 0 1% 0)
+            }
+
+            60% {
+                clip-path: inset(25% 0 58% 0)
+            }
+
+            80% {
+                clip-path: inset(54% 0 7% 0)
+            }
+
+            100% {
+                clip-path: inset(58% 0 43% 0)
+            }
+        }
+
+        .safe-header {
+            padding: 18px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px
+        }
+
+        .safe-header h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .safe-header h1 svg {
+            -webkit-text-fill-color: initial
+        }
+
+        .safe-timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: #f59e0b;
+            font-weight: 600
+        }
+
+        .timer-bar {
+            width: 180px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 3px;
+            overflow: hidden
+        }
+
+        .timer-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #f59e0b);
+            border-radius: 3px;
+            transition: width 1s linear
+        }
+
+        .safe-media {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 350px;
+            max-height: 78vh;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative
+        }
+
+        .safe-media img {
+            max-width: 100%;
+            max-height: 72vh;
+            border-radius: 8px;
+            object-fit: contain;
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -webkit-touch-callout: none
+        }
+
+        .safe-media video {
+            max-width: 100%;
+            max-height: 72vh;
+            border-radius: 8px;
+            object-fit: contain;
+            pointer-events: none
+        }
+
+        .safe-media iframe {
+            width: 100%;
+            min-height: 450px;
+            border-radius: 10px;
+            border: 0
+        }
+
+        .safe-footer {
+            padding: 14px 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.78rem;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .safe-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 10px;
+            background: rgba(239, 68, 68, 0.08);
+            color: #ef4444;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            border: 1px solid rgba(239, 68, 68, 0.15)
+        }
+
+        .expired-screen {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeUp .6s cubic-bezier(.22, 1, .36, 1)
+        }
+
+        .expired-screen svg {
+            color: #ef4444;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite
+        }
+
+        .expired-screen h2 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #ef4444
+        }
+
+        .expired-screen p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+            white-space: nowrap;
+            letter-spacing: 6px;
+            text-transform: uppercase
+        }
+
+        .timer-danger {
+            color: #ef4444 !important;
+            animation: pulse 1s infinite
+        }
+
+        .busted-screen {
+            text-align: center;
+            padding: 60px 20px;
+            animation: shake .5s ease
+        }
+
+        .busted-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ef4444;
+            text-shadow: 0 0 20px rgba(239, 68, 68, 0.5)
+        }
+
+        .busted-screen .joke {
+            font-size: 1.1rem;
+            color: #f59e0b;
+            margin-bottom: 16px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto
+        }
+
+        .busted-screen .sub {
+            font-size: 0.8rem;
+            color: #444;
+            margin-top: 24px;
+            line-height: 1.6
+        }
+
+        .busted-screen .skull {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block
+        }
+
+        @media(max-width:600px) {
+            .safe-header {
+                padding: 14px 16px
+            }
+
+            .safe-header h1 {
+                font-size: 0.9rem
+            }
+
+            .timer-bar {
+                width: 100px
+            }
+
+            .safe-footer {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="safe-container" id="mainContainer">
+        <div class="expired-screen" id="loadingScreen">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5"
+                style="animation:pulse 1.5s infinite">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <h2 style="color:#e0e0e0">Verifying Access...</h2>
+            <p style="color:#555">Checking safe link permissions</p>
+        </div>
+    </div>
+
+    <script>
+        var token = window.location.pathname.split('/safe/')[1];
+        var linkData = null;
+        var countdown = 0;
+        var timerInterval = null;
+        var viewsRemaining = 0;
+        var devtoolsBusted = false;
+        var contentLoaded = false;
+
+        // ====== DEVTOOLS DETECTION ======
+        var JOKES = [
+            "Roses are red, violets are blue,\nyou tried to steal content,\nnow the joke's on you! 🤡",
+            "You thought you were a hacker?\nEven my grandma uses Inspect Element better than you. 👵💻",
+            "Breaking news: Local genius tries to outsmart a website.\nSpoiler: The website won. 📰",
+            "Congratulations! 🎉\nYou've won... absolutely nothing.\nExcept embarrassment.",
+            "Error 404:\nYour hacking skills were not found.\nMaybe try YouTube tutorials first? 📺",
+            "Nice try detective! 🕵️\nBut this isn't CSI: Cyber.\nThe content has self-destructed.",
+            "Oops! You opened DevTools!\nThe entire internet saw that.\nJust kidding... or did they? 👀",
+            "Achievement Unlocked: 🏆\n'Failed Content Thief'\nReward: This embarrassing message."
+        ];
+
+        function getRandomJoke() {
+            return JOKES[Math.floor(Math.random() * JOKES.length)];
+        }
+
+        // Check if user was already busted in this session
+        if (sessionStorage.getItem('pv_busted_' + token)) {
+            devtoolsBusted = true;
+        }
+
+        function showBustedScreen() {
+            if (devtoolsBusted) return; // already shown
+            devtoolsBusted = true;
+            contentLoaded = false;
+            clearInterval(timerInterval);
+            sessionStorage.setItem('pv_busted_' + token, '1');
+
+            var joke = getRandomJoke();
+            document.getElementById('mainContainer').innerHTML =
+                '<div class="busted-screen">' +
+                '<svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="1.5" style="margin-bottom:16px"><circle cx="12" cy="12" r="10"/><path d="M8 15h8"/><circle cx="9" cy="9" r="1" fill="#ef4444"/><circle cx="15" cy="9" r="1" fill="#ef4444"/></svg>' +
+                '<h1>BUSTED!</h1>' +
+                '<div class="joke">' + joke.replace(/\n/g, '<br>') + '</div>' +
+                '<div style="padding:16px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);border-radius:12px;max-width:400px;margin:0 auto">' +
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" style="margin-bottom:8px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>' +
+                '<p style="color:#ef4444;font-size:0.85rem;font-weight:600">Content Destroyed</p>' +
+                '<p style="color:#666;font-size:0.75rem;margin-top:4px">DevTools detected. All remaining views have been revoked.</p>' +
+                '</div>' +
+                '<div class="sub">This incident has been logged and reported to the content owner.<br>Your session is permanently blocked.</div>' +
+                '</div>';
+        }
+
+        // Method 1: Window size difference (devtools panel takes space)
+        var devtoolsCheckInterval = null;
+        function startDevtoolsDetection() {
+            devtoolsCheckInterval = setInterval(function () {
+                if (devtoolsBusted) { clearInterval(devtoolsCheckInterval); return; }
+                var widthThreshold = window.outerWidth - window.innerWidth > 160;
+                var heightThreshold = window.outerHeight - window.innerHeight > 160;
+                if (widthThreshold || heightThreshold) {
+                    showBustedScreen();
+                }
+            }, 800);
+        }
+
+        // Method 2: debugger timing detection
+        function checkDebugger() {
+            if (devtoolsBusted) return;
+            var start = performance.now();
+            (function () { }).constructor('debugger')();
+            var end = performance.now();
+            if (end - start > 100) {
+                showBustedScreen();
+            }
+        }
+
+        // Method 3: Console log detection
+        var consoleElement = new Image();
+        Object.defineProperty(consoleElement, 'id', {
+            get: function () {
+                showBustedScreen();
+                return '';
+            }
+        });
+
+        // Run checks periodically
+        function runDetection() {
+            if (devtoolsBusted || !contentLoaded) return;
+            checkDebugger();
+            // Trigger console detection (only fires if console is open)
+            console.log('%c', consoleElement);
+        }
+
+        // ====== MAIN LOGIC ======
+        async function loadSafeLink() {
+            // Check if already busted
+            if (sessionStorage.getItem('pv_busted_' + token)) {
+                showBustedScreen();
+                return;
+            }
+
+            try {
+                var headers = { 'Content-Type': 'application/json' };
+                var isAdmin = localStorage.getItem('isAdmin') === 'true';
+                if (isAdmin) headers['x-admin'] = 'true';
+
+                var res = await fetch('/api/safe-link/' + token + (isAdmin ? '?admin=1' : ''), { headers: headers });
+                if (res.status === 410) { showExpired(); return; }
+                if (!res.ok) { showExpired(); return; }
+                linkData = await res.json();
+
+                var viewRes = await fetch('/api/safe-link/' + token + '/view', { method: 'POST', headers: headers });
+                if (viewRes.status === 410) { showExpired(); return; }
+                if (viewRes.ok) {
+                    var viewData = await viewRes.json();
+                    viewsRemaining = viewData.remaining;
+                }
+
+                var isAdmin = localStorage.getItem('isAdmin') === 'true';
+                if (!isAdmin && linkData.block_rightclick) {
+                    document.addEventListener('contextmenu', function (e) { e.preventDefault(); return false; });
+                }
+                if (!isAdmin && linkData.block_inspect) {
+                    document.addEventListener('keydown', function (e) {
+                        if (e.key === 'F12') { e.preventDefault(); return false; }
+                        if (e.ctrlKey && e.shiftKey && ['I', 'i', 'J', 'j', 'C', 'c'].indexOf(e.key) !== -1) { e.preventDefault(); return false; }
+                        if (e.ctrlKey && ['u', 'U', 's', 'S'].indexOf(e.key) !== -1) { e.preventDefault(); return false; }
+                    });
+                    // Start devtools detection
+                    startDevtoolsDetection();
+                    setInterval(runDetection, 2000);
+                }
+
+                showContent();
+            } catch (e) {
+                showExpired();
+            }
+        }
+
+        function showContent() {
+            var c = document.getElementById('mainContainer');
+            var isVideo = linkData.tags && linkData.tags.indexOf('VIDEO') !== -1;
+            var isWebsite = linkData.tags && linkData.tags.indexOf('WEBSITE') !== -1;
+
+            var mediaHtml = '';
+            if (isWebsite) {
+                mediaHtml = '<iframe src="' + linkData.original_name + '" allowfullscreen></iframe>';
+            } else if (isVideo) {
+                var vidUrl = linkData.original_name || linkData.cloud_url;
+                var embedPatterns = ['youtube.com', 'youtu.be', 'vimeo.com', 'dailymotion.com', 'iframe', 'embed', 'pornhub.com', 'xvideos.com', 'twitch.tv'];
+                var isEmbed = vidUrl && embedPatterns.some(function (p) { return vidUrl.indexOf(p) !== -1; });
+                if (isEmbed) {
+                    var embedUrl = vidUrl;
+                    try {
+                        var u = new URL(vidUrl);
+                        var host = u.hostname.replace('www.', '');
+                        if (host === 'youtube.com' && u.searchParams.get('v')) embedUrl = 'https://www.youtube.com/embed/' + u.searchParams.get('v');
+                        else if (host === 'youtu.be') embedUrl = 'https://www.youtube.com/embed' + u.pathname;
+                        else if (host === 'pornhub.com' && u.searchParams.get('viewkey')) embedUrl = 'https://www.pornhub.com/embed/' + u.searchParams.get('viewkey');
+                    } catch (e) { }
+                    mediaHtml = '<iframe src="' + embedUrl + '" allow="encrypted-media" allowfullscreen></iframe>';
+                } else {
+                    mediaHtml = '<video src="/api/safe-proxy/' + token + (isAdmin ? '?admin=1' : '') + '" autoplay muted playsinline style="max-height:72vh;width:100%;object-fit:contain;border-radius:10px;pointer-events:none"></video>';
+                }
+            } else {
+                mediaHtml = '<img src="/api/safe-raw/' + token + (isAdmin ? '?admin=1' : '') + '" alt="Protected Content" draggable="false" oncontextmenu="return false" ondragstart="return false"/>';
+            }
+
+            countdown = linkData.expire_seconds;
+            var isAdmin = localStorage.getItem('isAdmin') === 'true';
+            var usernameBadge = linkData.show_username && linkData.uploader_name ? '<span style="margin-left:8px;font-size:0.75rem;padding:2px 8px;background:rgba(255,255,255,0.1);border-radius:10px;color:#a3a3a3">Shared by <b>' + linkData.uploader_name + '</b></span>' : '';
+
+            c.innerHTML = '<div class="safe-header">' +
+                '<h1 style="display:flex;align-items:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" style="margin-right:8px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Protected Content' + usernameBadge + '</h1>' +
+                '<div class="safe-timer">' +
+                '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>' +
+                '<span id="timerText">' + (isAdmin ? '∞' : countdown + 's') + '</span>' +
+                '<div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>' +
+                '</div>' +
+                '</div>' +
+                '<div class="safe-media" id="safeMedia">' +
+                mediaHtml +
+                '<div class="watermark">Safe View</div>' +
+                '</div>' +
+                '<div class="safe-footer">' +
+                '<div>' +
+                (linkData.block_download ? '<span class="safe-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Download Blocked</span> ' : '') +
+                (linkData.block_rightclick ? '<span class="safe-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Right-Click Blocked</span> ' : '') +
+                (linkData.block_inspect ? '<span class="safe-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Inspect Blocked</span>' : '') +
+                '</div>' +
+                '<div style="color:#f59e0b">Views left: <strong>' + viewsRemaining + '</strong></div>' +
+                '</div>';
+
+            contentLoaded = true;
+            startTimer();
+        }
+
+        function startTimer() {
+            var total = linkData.expire_seconds;
+            var isAdmin = localStorage.getItem('isAdmin') === 'true';
+            timerInterval = setInterval(function () {
+                if (devtoolsBusted) { clearInterval(timerInterval); return; }
+                if (!isAdmin) {
+                    countdown--;
+                    var pct = Math.max(0, (countdown / total) * 100);
+                    var tt = document.getElementById('timerText');
+                    var tf = document.getElementById('timerFill');
+                    if (tt) tt.textContent = countdown + 's';
+                    if (tf) tf.style.width = pct + '%';
+                    if (countdown <= 5 && tt) tt.classList.add('timer-danger');
+                    if (countdown <= 0) { clearInterval(timerInterval); showExpired(); }
+                }
+            }, 1000);
+        }
+
+        function showExpired() {
+            clearInterval(timerInterval);
+            contentLoaded = false;
+            document.getElementById('mainContainer').innerHTML =
+                '<div class="expired-screen">' +
+                '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>' +
+                '<h2>Link Expired</h2>' +
+                '<p>This safe link has expired or all views have been used.<br>The content is no longer accessible.</p>' +
+                '<p style="margin-top:20px;font-size:0.78rem;color:#444">Contact the owner to request a new safe link.</p>' +
+                '</div>';
+        }
+
+        document.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+        // Block print screen
+        document.addEventListener('keyup', function (e) {
+            if (e.key === 'PrintScreen') {
+                navigator.clipboard.writeText('').catch(function () { });
+                if (contentLoaded) showBustedScreen();
+            }
+        });
+
+        loadSafeLink();
+    </script>
+</body>
+
+</html>

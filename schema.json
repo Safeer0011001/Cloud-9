@@ -1,0 +1,18 @@
+[
+  {
+    "columns": [
+      "name",
+      "sql"
+    ],
+    "values": [
+      [
+        "images",
+        "CREATE TABLE images (\n      id TEXT PRIMARY KEY,\n      original_name TEXT NOT NULL,\n      display_name TEXT NOT NULL,\n      filename TEXT NOT NULL,\n      mimetype TEXT NOT NULL,\n      size INTEGER NOT NULL,\n      width INTEGER DEFAULT 0,\n      height INTEGER DEFAULT 0,\n      uploaded_at TEXT DEFAULT (datetime('now')),\n      is_deleted INTEGER DEFAULT 0,\n      deleted_at TEXT DEFAULT NULL,\n      views INTEGER DEFAULT 0,\n      downloads INTEGER DEFAULT 0\n    , folder_id TEXT DEFAULT NULL, password TEXT DEFAULT NULL, is_favorite INTEGER DEFAULT 0, color_label TEXT DEFAULT NULL, position INTEGER DEFAULT 0, cloud_url TEXT DEFAULT NULL, tags TEXT DEFAULT NULL)"
+      ],
+      [
+        "folders",
+        "CREATE TABLE folders (\n    id TEXT PRIMARY KEY,\n    name TEXT NOT NULL,\n    color TEXT DEFAULT '#6366f1',\n    created_at TEXT DEFAULT (datetime('now')),\n    is_deleted INTEGER DEFAULT 0,\n    deleted_at TEXT DEFAULT NULL\n  , password TEXT DEFAULT NULL)"
+      ]
+    ]
+  }
+]
